@@ -1,0 +1,57 @@
+package Figuras;
+
+public class Paralelogramo {
+    private double base;
+    private double altura;
+    private String tipo;
+
+    public Paralelogramo(double a, double b) {
+        base = a;
+        altura = b;
+    }
+
+    public void mostrar() {
+        tipo = "Rectángulo";
+        System.out.println("Tipo: " + tipo);
+        System.out.println("Ancho: " + base);
+        System.out.println("Alto: " + altura);
+
+        System.out.println("Perímetro: " + CalcularPerimetro());
+
+        double area = CalcularArea();
+        System.out.println("Área: " + area);
+    }
+
+    private double CalcularArea() {
+        return base * altura;
+    }
+
+    private double CalcularPerimetro() {
+        return (base * 2) + (altura * 2);
+    }
+
+    public boolean CompararTamaño(boolean exactitud, Paralelogramo r, boolean exacto) {
+        if (exacto) {
+            return this.base == r.base && this.altura == r.altura;
+        } else {
+            return Math.abs(this.base - r.base) < 1 &&
+                    Math.abs(this.altura - r.altura) < 1;
+        }
+    }
+
+    public double getBase() {
+        return base;
+    }
+
+    public void setBase(double base) {
+        this.base = base;
+    }
+
+    public double getAltura() {
+        return altura;
+    }
+
+    public void setAltura(double altura) {
+        this.altura = altura;
+    }
+}
